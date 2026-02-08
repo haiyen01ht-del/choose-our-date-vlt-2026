@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Choose our date 💕</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #fff5cc);
+    text-align: center;
+    transition: 0.8s;
+    overflow-x: hidden;
+}
+
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+
+.login-box {
+    background: white;
+    width: 320px;
+    margin: 120px auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #ff4d88;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+/* MAIN CONTENT */
+#secretContent {
+    display: none;
+    padding-top: 80px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.box {
+    width: 300px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.box:hover {
+    transform: scale(1.05);
+}
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Nội dung ẩn ban đầu */
+.content {
+    display: none;
+    margin-top: 15px;
+    text-align: left;
+}
+
+/* Final message */
+#finalText {
+    display: none;
+    margin-top: 40px;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Heart animation */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+    <h2>🔒 Nói gì đó đi</h2>
+
+    <input 
+        type="password" 
+        id="passwordInput" 
+        placeholder="ai yeu kien?"
+        autocomplete="off"
+    >
+    <br>
+    <button id="unlockBtn">Mở khóa 💕</button>
+
+    <div class="error" id="errorMessage"></div>
+</div>
+<!-- MAIN -->
+<div id="secretContent">
+
+    <div class="container">
+
+        <div class="box" id="lazyBox" onclick="chooseOption('lazy')">
+            <div class="title">1️⃣ Chứn lười</div>
+            <div class="content" id="lazyContent">
+                <p>🎬 Silent Hill 20h – BHD Thảo Điền</p>
+                <p>🚶‍♂️ Dạo Vincom Thảo Điền</p>
+                <p>🎤 Hát cùng nhau trong music box</p>
+            </div>
+        </div>
+
+        <div class="box" id="activeBox" onclick="chooseOption('active')">
+            <div class="title">2️⃣ Chứn siêng</div>
+            <div class="content" id="activeContent">
+                <p>🎪 Hội chợ / Emart</p>
+                <p>📍 Youth Station / Hello Weekend</p>
+                <p>🛒 Emart Sala – nơi hẹn hò đầu tiên</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="finalText">
+        Cảm ơn người đẹp đã chọn,<br>
+        chúc người đẹp tận hưởng một buổi tối tuyệt vời 💖
+    </div>
+
+</div>
+
+<script>
+
+const correctPassword = "emyeukien";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const input = document.getElementById("passwordInput");
+    const button = document.getElementById("unlockBtn");
+    const error = document.getElementById("errorMessage");
+
+    // Tự focus khi vào trang (mobile friendly)
+    input.focus();
+
+    // Bấm nút
+    button.addEventListener("click", checkPassword);
+
+    // Nhấn Enter trên mobile hoặc desktop
+    input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+            checkPassword();
+        }
+    });
+
+    function checkPassword() {
+        const value = input.value.trim();
+
+        if (value === correctPassword) {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("secretContent").style.display = "block";
+        } else {
+            error.innerHTML = `
+                Sai rồi người ơi :'( <br><br>
+                <small>
+                Gợi ý: mật khẩu không chứa dấu cách, viết hoa, số và kí tự đặc biệt; <br>
+                mật khẩu là một câu hoàn chỉnh 💌
+                </small>
+            `;
+        }
+    }
+
+});
+
+function chooseOption(option) {
+
+    // Đổi background
+    document.body.style.background = "linear-gradient(135deg, #ff4d88, #ff9966)";
+
+    if(option === "lazy"){
+        document.getElementById("activeBox").style.display = "none";
+        document.getElementById("lazyContent").style.display = "block";
+    } else {
+        document.getElementById("lazyBox").style.display = "none";
+        document.getElementById("activeContent").style.display = "block";
+    }
+
+    // Hiện text cảm ơn
+    document.getElementById("finalText").style.display = "block";
+
+    // Bắn tim
+    shootHearts();
+}
+
+function shootHearts(){
+    for(let i=0; i<25; i++){
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (Math.random()*20 + 15) + "px";
+        heart.style.animationDuration = (Math.random()*2 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3000);
+    }
+}
+
+</script>
+
+</body>
+</html>
